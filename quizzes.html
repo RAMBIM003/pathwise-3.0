@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PATHWISE - Evaluation Portal</title>
+  <link rel="stylesheet" href="quiz.css" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+  <div class="container">
+    <main class="main">
+      <header class="quiz-header">
+        <div class="header-left">
+          <h1><i data-lucide="clipboard-list"></i> PATHWISE Career Evaluation</h1>
+        </div>
+        <div class="header-logos">
+          <img src="img/quiz2.png" class="header-logo" />
+          <img src="img/quiz3.png" class="header-logo" />
+          <img src="img/quiz1.png" class="header-logo" />
+        </div>
+      </header>
+
+      <!-- === Welcome Message === -->
+      <section id="welcomeSection" class="card welcome-card">
+        <h2>Subject: Welcome to Pathwise Evaluation — Your First Step to Career Clarity</h2>
+        <p>
+          Hello! Welcome to the Pathwise Evaluation Section — we’re thrilled to guide you toward discovering the career field where your strengths and passions align.
+        </p>
+        <p>
+          To begin, you’ll need to input your key academic data and complete a short aptitude and personality test.
+        </p>
+        <ul>
+          <li>Your <strong>KCSE</strong> grade.</li>
+          <li>Your <strong>KPSEA / KJSEA</strong> grade (or equivalent).</li>
+          <li>Results from the aptitude tests on this platform.</li>
+        </ul>
+        <p>
+          <strong>Our Commitment to You:</strong> Your data privacy and security are our top priority. All personal data is encrypted, stored securely, and never shared externally.
+        </p>
+        <p>
+          By integrating your academic record with your natural abilities, Pathwise generates a research-based evaluation to recommend your most suitable career pathway.
+        </p>
+        <h3>Click below to begin your assessment.</h3>
+      </section>
+
+      <!-- === Main Buttons === -->
+      <div id="buttonWrapper" class="card" style="text-align:center;">
+        <button class="primary-button" onclick="showGradeSection()">
+          <i data-lucide="file-text"></i> ENTER YOUR GRADE DATA
+        </button>
+        <button class="primary-button" onclick="showAptitudeSection()">
+          <i data-lucide="brain"></i> APTITUDE & PERSONALITY TESTS
+        </button>
+      </div>
+
+      <!-- === Main Dynamic Wrapper === -->
+      <div id="testWrapper" style="display:none;">
+        <!-- === Academic Section (KCSE + KJSEA) === -->
+        <section id="gradeSection" class="card test-column">
+          <h2><i data-lucide="book-open"></i> KCSE & KJSEA Data Entry</h2>
+
+          <h3>1. Enter Your KCSE Scores (7 Subjects)</h3>
+          <form id="kcseForm"></form>
+
+          <hr />
+
+          <h3>2. Enter Your KJSEA Scores (Select Any 10 Subjects)</h3>
+          <p>Select up to 10 subjects and rate each from 1–10.</p>
+          <form id="kjseaForm"></form>
+
+          <button class="primary-button" onclick="calculateAcademicStrengths()">
+            <i data-lucide="bar-chart"></i> Generate Career Strengths
+          </button>
+
+          <div id="careerResultsArea" class="results-box" style="display:none;">
+            <h3><i data-lucide="award"></i> Career Strength Distribution (100%)</h3>
+            <div id="careerResultsDisplay"></div>
+          </div>
+        </section>
+
+        <!-- === Aptitude Tests Section === -->
+        <section id="aptitudeSection" class="card test-column" style="display:none;">
+          <h2><i data-lucide="brain"></i> Aptitude & Personality Tests</h2>
+          <div id="assessmentContainer"></div>
+
+          <button class="primary-button" onclick="submitSurvey()">
+            <i data-lucide="check-circle"></i> Submit All Assessments & View Results
+          </button>
+
+          <div id="finalResultsArea" class="results-box" style="display:none;">
+            <h3><i data-lucide="bar-chart-2"></i> Final Strength Distribution (100%)</h3>
+            <div id="finalDisplay"></div>
+          </div>
+        </section>
+      </div>
+
+      <div class="footer-section">
+        <a href="quizzes.html" class="dashboard-link">
+        </a>
+      </div>
+    </main>
+  </div>
+
+  <script src="quiz.js"></script>
+  <script>lucide.createIcons();</script>
+</body>
+</html>
+
+
+

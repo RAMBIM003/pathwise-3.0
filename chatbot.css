@@ -1,0 +1,312 @@
+/* ===========================
+   PATHWISE AI CHATBOT STYLING
+   =========================== */
+
+body {
+  font-family: "Inter", sans-serif;
+  background: #f8fafc;
+  color: #1e293b;
+  margin: 0;
+  overflow-x: hidden;
+}
+
+/* Centered Chat Widget */
+.chat-widget {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: 420px;
+  max-width: 90vw;
+  max-height: 85vh;
+  background: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.15);
+  transform: translate(-50%, -48%) scale(0.98);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.chat-widget.active {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+  pointer-events: all;
+}
+
+/* Floating Toggle Button */
+.chat-toggle {
+  position: fixed;
+  bottom: 35px;
+  right: 35px;
+  width: 65px;
+  height: 65px;
+  border-radius: 50%;
+  border: none;
+  background: #2563eb;
+  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.35);
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.chat-toggle img {
+  width: 70%;
+  height: 70%;
+  object-fit: contain;
+}
+
+.chat-toggle:hover {
+  transform: scale(1.08);
+  box-shadow: 0 8px 24px rgba(37, 99, 235, 0.45);
+}
+
+/* Header */
+.cb-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 1rem 1.25rem;
+  background: #1e40af;
+  color: #fff;
+  border-top-left-radius: 20px;
+  border-top-right-radius: 20px;
+}
+
+.ai-logo {
+  width: 75px;
+  height: 75px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #fff;
+}
+.aii-logo{
+    width: 75px;
+  height: 75px;
+  border-radius: 50%;
+}
+
+.cb-header-text h1 {
+  font-size: 1.2rem;
+  margin: 0;
+  font-weight: 600;
+}
+
+.cb-header-text p {
+  font-size: 0.85rem;
+  margin: 0;
+  opacity: 0.85;
+  color: #e2e8f0;
+}
+
+.close-btn {
+  margin-left: auto;
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 1.5rem;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+.close-btn:hover {
+  opacity: 0.8;
+}
+
+/* Intent Buttons */
+.cb-intent-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  background: #f1f5f9;
+}
+.cb-intent-chips button {
+  background: #2563eb;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 0.4rem 0.8rem;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.cb-intent-chips button:hover {
+  background: #1d4ed8;
+}
+
+/* Chat Messages */
+.cb-chat {
+  flex: 1;
+  padding: 1rem;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.cb-msg {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+}
+
+.cb-msg .avatar {
+  background: #2563eb;
+  color: white;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 0.9rem;
+}
+
+.cb-msg.user {
+  flex-direction: row-reverse;
+}
+
+.cb-msg.user .avatar {
+  background: #1e40af;
+}
+
+.cb-bubble {
+  background: #f1f5f9;
+  padding: 0.65rem 0.9rem;
+  border-radius: 12px;
+  max-width: 80%;
+  white-space: pre-wrap;
+  line-height: 1.4;
+}
+
+.cb-msg.user .cb-bubble {
+  background: #2563eb;
+  color: #fff;
+}
+
+/* Composer */
+.cb-composer {
+  display: flex;
+  padding: 0.75rem 1rem;
+  border-top: 1px solid #e2e8f0;
+  background: #f8fafc;
+}
+
+.cb-composer input {
+  flex: 1;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 0.6rem 0.8rem;
+  font-size: 0.9rem;
+  outline: none;
+}
+
+.cb-composer input:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+}
+
+.cb-composer button {
+  margin-left: 0.6rem;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 0.6rem 0.8rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.cb-composer button:hover {
+  background: #1d4ed8;
+}
+
+.cb-hint {
+  padding: 0.6rem 1rem;
+  font-size: 0.8rem;
+  color: #64748b;
+  border-top: 1px solid #e2e8f0;
+  background: #f9fafb;
+  border-bottom-left-radius: 20px;
+  border-bottom-right-radius: 20px;
+}
+/* === Bottom-left Floating Logo === */
+.corner-logo {
+  position: fixed;
+  bottom: 15px;
+  left: 20px;
+  z-index: 5;
+  opacity: 0.85;
+  transition: all 0.3s ease;
+}
+
+.corner-logo img {
+  width: 200px; /* adjust size as needed */
+  height: 200px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.corner-logo:hover {
+  opacity: 1;
+  transform: scale(1.05);
+}
+.top-right-logo {
+  position: absolute;
+  top: 1rem;          /* distance from the top */
+  right: 1.5rem;      /* distance from the right */
+  width: 170px;        /* adjust to your preferred size */
+  height: auto;
+  z-index: 10;        /* ensures it stays visible on top */
+}
+
+.top-right-logo img {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;  /* optional: gives smooth rounded corners */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15); /* subtle floating effect */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.top-right-logo img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+}
+/* --- Ocean-Blue Buttons (Career Advice Only) --- */
+.career-field-buttons button {
+    background: rgba(0, 123, 167, 0.22); /* ocean blue tint */
+    border: 1px solid rgba(0, 123, 167, 0.45);
+    color: #e7f7ff;
+    padding: 12px 20px;
+    border-radius: 12px;
+    font-size: 0.95rem;
+    cursor: pointer;
+    width: 100%;
+    text-align: left;
+    transition: 0.25s ease;
+    backdrop-filter: blur(6px);
+    box-shadow: 0 3px 8px rgba(0, 123, 167, 0.25);
+    margin-bottom: 8px;
+}
+
+/* Hover Effect */
+.career-field-buttons button:hover {
+    background: rgba(0, 123, 167, 0.35);
+    border-color: rgba(0, 123, 167, 0.6);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 123, 167, 0.35);
+}
+
+/* Pressed State */
+.career-field-buttons button:active {
+    transform: scale(0.97);
+    background: rgba(0, 123, 167, 0.45);
+}
+
+
+
+
+
+
+

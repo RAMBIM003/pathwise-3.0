@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PATHWISE - Dashboard</title>
+  <link rel="icon" href="img/dashboard.jpg" />
+  <link rel="stylesheet" href="dashboard.css" />
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+  <div class="container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <h2 class="logo">PATHWISE</h2>
+      <div class="logo-img">
+        <img src="img/AI 1.jpg" alt="Learning Logo" />
+      </div>
+
+      <ul class="nav-links">
+        <li><a href="dash.html" class="active"><i data-lucide="bar-chart-3"></i> Dashboard</a></li>
+       <li><a href="chatbot.html"><i data-lucide="bot"></i> Chatbot</a></li>
+         <li><a href="quizzes.html"><i data-lucide="clipboard-list"></i>Test & Evaluation</li>
+        <li><a href="recommendations.html"><i data-lucide="target"></i> Recommendations</a></li>
+                <li><a href="junior.html"><i data-lucide="target"></i>Junior Scholar</a></li>
+        <li><a href="admin-login.html"><i data-lucide="settings"></i> Admin</a></li>
+        <li><a href="privacy.html"><i data-lucide="shield"></i> Privacy Policy</a></li>
+      </ul>
+
+      <div class="footer-links">
+        <a href="about.html"><i data-lucide="info"></i> About</a>
+        <a href="contact.html"><i data-lucide="phone"></i> Contact</a>
+        <a href="feedback.html"><i data-lucide="message-circle"></i> Feedback</a>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main">
+      <header>
+        <h1><i data-lucide="activity"></i> Analytics Dashboard</h1>
+        <p>Visual insights into your learning and career progress.</p>
+      </header>
+
+      <!-- Top-right logo -->
+      <div class="dashboard-logo">
+        <img src="img/read.jfif" alt="Pathwise Corner Logo" />
+      </div>
+
+      <!-- Charts Section -->
+      <section class="charts">
+        <div class="chart-box">
+          <h3><i data-lucide="bar-chart"></i> Career Marketability Scale (Top 15 Careers)</h3>
+          <canvas id="barChart"></canvas>
+        </div>
+
+        <div class="chart-box">
+          <h3><i data-lucide="pie-chart"></i> Current Field Strengths (Kenyan Market)</h3>
+          <canvas id="pieChart"></canvas>
+        </div>
+      </section>
+
+      <!-- Resource Hub -->
+      <section class="resource-hub">
+        <h2><i data-lucide="library"></i> Core Resource Hub</h2>
+        <div class="resource-grid">
+          <div class="resource-card">
+            <h4><i data-lucide="book-open"></i> Learning & Development</h4>
+            <p>Access e-books, webinars, and AI-recommended resources to boost your learning journey.</p>
+          </div>
+          <div class="resource-card">
+            <h4><i data-lucide="briefcase"></i> Career Success Tools</h4>
+            <p>Download resume templates, interview guides, and negotiation scripts for your target job.</p>
+          </div>
+          <div class="resource-card">
+            <h4><i data-lucide="globe-2"></i> Industry Insights</h4>
+            <p>Explore future trends, reports, and automation impacts across industries.</p>
+          </div>
+          <div class="resource-card">
+            <h4><i data-lucide="search"></i> Job Search & Application</h4>
+            <p>Find curated job boards and listings that match your AI-personalized career path.</p>
+          </div>
+          <div class="resource-card">
+            <h4><i data-lucide="star"></i> Pathwise Exclusive</h4>
+            <p>Learn from success stories and insights tailored to your growth path.</p>
+          </div>
+          <div class="resource-card">
+            <h4><i data-lucide="graduation-cap"></i> Education</h4>
+            <p>Stay updated on scholarships, mentorships, and academic opportunities.</p>
+          </div>
+          <div class="resource-card">
+            <h4><i data-lucide="mic"></i> Webinars & Events</h4>
+            <p>Join expert talks and Q&A sessions relevant to your professional growth.</p>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <p>© 2025 PATHWISE | 
+      </footer>
+    </main>
+  </div>
+
+ <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.1.0/firebase-app.js";
+    import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.1.0/firebase-firestore.js";
+
+    lucide.createIcons();
+
+    // Firebase config (Must be the same as in analytics.html)
+    const firebaseConfig = {
+      apiKey: "AIzaSyBA023tlqkQsC-SCJqDKaaMhhWRt1MCb8I",
+      authDomain: "pathwise-29353.firebaseapp.com",
+      projectId: "pathwise-29353",
+      storageBucket: "pathwise-29353.appspot.com",
+      messagingSenderId: "619214076771",
+      appId: "1:619214076771:web:33072dddb95374ac277156",
+      measurementId: "G-GH2KC2J7CV"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    async function loadAnalyticsData() {
+      try {
+        const analyticsRef = doc(db, 'analytics', 'latest');
+        const docSnap = await getDoc(analyticsRef);
+
+        if (docSnap.exists()) {
+          const data = docSnap.data();
+          console.log("Data loaded from Firestore:", data);
+          
+          drawCharts(data.fields, data.careers);
+        } else {
+          console.warn("No analytics data found in Firestore. Using fallback data.");
+          // Fallback to your hardcoded data if none is found
+          drawCharts(
+            { music: 8, hospitality: 12, health: 20, business: 18, media: 10, education: 15, tech: 17 },
+            [
+              { name: 'Software Engineering', percent: 95 }, { name: 'Medicine', percent: 90 },
+              { name: 'Law', percent: 88 }, { name: 'Data Science', percent: 85 },
+              { name: 'Marketing', percent: 82 }, { name: 'Nursing', percent: 80 },
+              { name: 'Finance', percent: 78 }, { name: 'Architecture', percent: 75 },
+              { name: 'Cybersecurity', percent: 74 }, { name: 'Education', percent: 70 },
+              { name: 'AI & Robotics', percent: 69 }, { name: 'Digital Media', percent: 67 },
+              { name: 'Tourism', percent: 65 }, { name: 'Agribusiness', percent: 63 },
+              { name: 'Public Health', percent: 60 }
+            ]
+          );
+        }
+      } catch (error) {
+        console.error("Error loading analytics data:", error);
+        alert("Could not load dashboard data. Check network and Firebase rules.");
+      }
+    }
+
+    function drawCharts(fieldData, careerData) {
+      // --- PIE CHART DATA ---
+      const pieLabels = ['Music & Drama', 'Hospitality', 'Health & Medicine', 'Business', 'Media', 'Education', 'Tech & Science'];
+      const pieKeys = ['music', 'hospitality', 'health', 'business', 'media', 'education', 'tech'];
+      const pieValues = pieKeys.map(key => fieldData[key]);
+
+      // === PIE CHART ===
+      const ctxPie = document.getElementById('pieChart').getContext('2d');
+      new Chart(ctxPie, {
+        type: 'pie',
+        data: {
+          labels: pieLabels,
+          datasets: [{
+            data: pieValues, // DYNAMIC DATA
+            backgroundColor: ['#f59e0b', '#84cc16', '#10b981', '#3b82f6', '#8b5cf6', '#ec4899', '#06b6d4'],
+            borderColor: '#fff',
+            borderWidth: 2
+          }]
+        },
+        options: {
+          plugins: { legend: { position: 'bottom' } }
+        }
+      });
+
+      // --- BAR CHART DATA ---
+      const barLabels = careerData.map(c => c.name);
+      const barValues = careerData.map(c => c.percent);
+
+      // === BAR CHART ===
+      const ctxBar = document.getElementById('barChart').getContext('2d');
+      new Chart(ctxBar, {
+        type: 'bar',
+        data: {
+          labels: barLabels, // DYNAMIC LABELS
+          datasets: [{
+            label: 'Marketability (%)',
+            data: barValues, // DYNAMIC DATA
+            backgroundColor: '#0284c7',
+            borderRadius: 6
+          }]
+        },
+        options: {
+          responsive: true,
+          plugins: { legend: { display: false } },
+          scales: {
+            y: { beginAtZero: true, ticks: { color: '#333' } },
+            x: { ticks: { color: '#333', maxRotation: 60, minRotation: 30 } }
+          }
+        }
+      });
+    }
+
+    // Start the process
+    loadAnalyticsData();
+
+  </script>
+</body>
+</html>

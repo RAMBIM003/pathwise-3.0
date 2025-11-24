@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PATHWISE | Analytics Management</title>
+  <style>
+    :root {
+      --primary: #3a80e0;
+      --primary-light: #eaf3ff;
+      --accent: #005fcc;
+      --bg: #f5f9ff;
+      --white: #fff;
+      --shadow: 0 6px 18px rgba(0,0,0,0.08);
+    }
+
+    body {
+      font-family: "Inter", sans-serif;
+      background: var(--bg);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+
+    .admin-panel {
+      background: var(--white);
+      box-shadow: var(--shadow);
+      border-radius: 20px;
+      padding: 2rem;
+      width: 95%;
+      max-width: 900px;
+      margin: 2rem auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+
+    header img {
+      width: 100px;
+      margin-bottom: 0.8rem;
+    }
+
+    header h1 {
+      color: var(--primary);
+      font-size: 1.8rem;
+      margin-bottom: 0.3rem;
+    }
+
+    header p {
+      color: #555;
+      font-size: 1rem;
+    }
+
+    section {
+      margin-top: 1.5rem;
+    }
+
+    h2 {
+      color: var(--accent);
+      margin-bottom: 0.7rem;
+      border-bottom: 2px solid var(--primary-light);
+      padding-bottom: 4px;
+    }
+
+    form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem 1.5rem;
+    }
+
+    label {
+      font-weight: 600;
+      color: #333;
+      display: block;
+      margin-bottom: 0.3rem;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 15px;
+      transition: border-color 0.2s;
+    }
+
+    input:focus {
+      border-color: var(--primary);
+      outline: none;
+      box-shadow: 0 0 4px rgba(58,128,224,0.2);
+    }
+
+    .careers {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 0.7rem 1rem;
+      margin-top: 1rem;
+    }
+
+    .careers label {
+      grid-column: span 2;
+      font-weight: 600;
+      color: #333;
+      margin-top: 0.6rem;
+    }
+
+    .button-row {
+      grid-column: span 2;
+      text-align: center;
+      margin-top: 1.5rem;
+    }
+
+    button {
+      background: var(--primary);
+      color: var(--white);
+      border: none;
+      border-radius: 10px;
+      padding: 10px 18px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.3s;
+      margin: 0 5px;
+    }
+
+    button:hover {
+      background: var(--accent);
+    }
+
+    .back-btn {
+      background: #555;
+    }
+
+    .back-btn:hover {
+      background: #333;
+    }
+  </style>
+</head>
+<body>
+  <div class="admin-panel">
+    <header>
+      <img src="img/fix2.png" alt="Pathwise Logo">
+      <h1>Data Analytics Management</h1>
+      <p>Input current field percentages and top 15 career marketability data.</p>
+    </header>
+
+    <!-- ===== Field Percentages ===== -->
+    <section>
+      <h2>🌍 Field Strengths (in %)</h2>
+      <form id="fieldForm">
+        <label>🎵 Music & Drama</label>
+        <input type="number" name="music" min="0" max="100" placeholder="e.g. 15" required>
+
+        <label>🍽️ Hospitality</label>
+        <input type="number" name="hospitality" min="0" max="100" placeholder="e.g. 10" required>
+
+        <label>🏥 Health & Medicine</label>
+        <input type="number" name="health" min="0" max="100" placeholder="e.g. 20" required>
+
+        <label>💼 Business</label>
+        <input type="number" name="business" min="0" max="100" placeholder="e.g. 18" required>
+
+        <label>🎥 Media</label>
+        <input type="number" name="media" min="0" max="100" placeholder="e.g. 12" required>
+
+        <label>📚 Education</label>
+        <input type="number" name="education" min="0" max="100" placeholder="e.g. 10" required>
+
+        <label>💻 Tech & Science</label>
+        <input type="number" name="tech" min="0" max="100" placeholder="e.g. 15" required>
+      </form>
+    </section>
+
+    <!-- ===== Career Bar Chart Data ===== -->
+    <section>
+      <h2>📈 Top 15 Careers (Marketability %)</h2>
+      <form id="careerForm" class="careers">
+        <label>Enter career names and their percentages:</label>
+
+        <!-- 15 pairs of fields -->
+        <input type="text" name="career1" placeholder="Career 1 e.g. Software Engineer" required>
+        <input type="number" name="percent1" min="0" max="100" placeholder="%" required>
+
+        <input type="text" name="career2" placeholder="Career 2 e.g. Nurse" required>
+        <input type="number" name="percent2" min="0" max="100" placeholder="%" required>
+
+        <input type="text" name="career3" placeholder="Career 3" required>
+        <input type="number" name="percent3" min="0" max="100" placeholder="%" required>
+
+        <input type="text" name="career4" placeholder="Career 4" required>
+        <input type="number" name="percent4" min="0" max="100" placeholder="%" required>
+
+        <input type="text" name="career5" placeholder="Career 5" required>
+        <input type="number" name="percent5" min="0" max="100" placeholder="%" required>
+
+        <input type="text" name="career6" placeholder="Career 6" required>
+        <input type="number" name="percent6" min="0" max="100" placeholder="%" required>
+
+        <input type="text" name="career7" placeholder="Career 7" required>
+        <input type="number" name="percent7" min="0" max="100" placeholder="%" required>
+
+        <input type="text" name="career8" placeholder="Career 8" required>
+        <input type="number" name="percent8" min="0" max="100" placeholder="%" required>
+
+        <input type="text" name="career9" placeholder="Career 9" required>
+        <input type="number" name="percent9" min="0" max="100" placeholder="%" required>
+
+        <input type="text" name="career10" placeholder="Career 10" required>
+        <input type="number" name="percent10" min="0" max="100" placeholder="%" required>
+
+        <input type="text" name="career11" placeholder="Career 11" required>
+        <input type="number" name="percent11" min="0" max="100" placeholder="%" required>
+
+        <input type="text" name="career12" placeholder="Career 12" required>
+        <input type="number" name="percent12" min="0" max="100" placeholder="%" required>
+
+        <input type="text" name="career13" placeholder="Career 13" required>
+        <input type="number" name="percent13" min="0" max="100" placeholder="%" required>
+
+        <input type="text" name="career14" placeholder="Career 14" required>
+        <input type="number" name="percent14" min="0" max="100" placeholder="%" required>
+
+        <input type="text" name="career15" placeholder="Career 15" required>
+        <input type="number" name="percent15" min="0" max="100" placeholder="%" required>
+      </form>
+    </section>
+
+    <!-- ===== Buttons ===== -->
+    <div class="button-row">
+      <button id="saveBtn">💾 Save All Data</button>
+      <button class="back-btn" onclick="window.location.href='admin.html'">⬅ Back to Admin</button>
+    </div>
+  </div>
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.1.0/firebase-app.js";
+  import { getFirestore, doc, setDoc } from "https://www.gstatic.com/firebasejs/10.1.0/firebase-firestore.js";
+
+  // Firebase config (Keep this the same)
+  const firebaseConfig = {
+    apiKey: "AIzaSyBA023tlqkQsC-SCJqDKaaMhhWRt1MCb8I",
+    authDomain: "pathwise-29353.firebaseapp.com",
+    projectId: "pathwise-29353",
+    storageBucket: "pathwise-29353.appspot.com",
+    messagingSenderId: "619214076771",
+    appId: "1:619214076771:web:33072dddb95374ac277156",
+    measurementId: "G-GH2KC2J7CV"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app); // Initialize Firestore
+
+  document.getElementById('saveBtn').addEventListener('click', async () => {
+    const fieldData = Object.fromEntries(new FormData(document.getElementById('fieldForm')).entries());
+    const careerData = Object.fromEntries(new FormData(document.getElementById('careerForm')).entries());
+
+    // 1. Format Career Data
+    const formattedCareers = [];
+    let careerTotal = 0;
+    for (let i = 1; i <= 15; i++) {
+      const percent = parseFloat(careerData[`percent${i}`]) || 0;
+      formattedCareers.push({
+        name: careerData[`career${i}`] || `Career ${i}`,
+        percent: percent
+      });
+      careerTotal += percent;
+    }
+
+    // 2. Format Field Data & Check Total
+    const fields = {
+      music: parseFloat(fieldData.music) || 0,
+      hospitality: parseFloat(fieldData.hospitality) || 0,
+      health: parseFloat(fieldData.health) || 0,
+      business: parseFloat(fieldData.business) || 0,
+      media: parseFloat(fieldData.media) || 0,
+      education: parseFloat(fieldData.education) || 0,
+      tech: parseFloat(fieldData.tech) || 0
+    };
+
+    const fieldTotal = Object.values(fields).reduce((sum, val) => sum + val, 0);
+
+    if (fieldTotal !== 100) {
+      alert(`⚠️ Field Strengths must total 100%. Currently: ${fieldTotal}%`);
+      return;
+    }
+
+    // 3. Final Data Payload
+    const data = { fields, careers: formattedCareers, timestamp: new Date() };
+    
+    try {
+      // Save data to a single document in Firestore
+      const analyticsRef = doc(db, 'analytics', 'latest');
+      await setDoc(analyticsRef, data);
+
+      alert('✅ Analytics data saved to Firestore successfully! Check your dashboard.');
+    } catch (err) {
+      console.error('❌ Firestore Save Failed:', err);
+      alert('❌ Save failed. Check console and Firebase Rules.');
+    }
+  });
+</script>
+ 
+</body>
+</html>
+

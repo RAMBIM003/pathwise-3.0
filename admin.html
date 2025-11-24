@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PATHWISE | Administrator Control Panel</title>
+
+  <style>
+    /* === PATHWISE ADMIN PANEL – MODERNIZED STYLE === */
+    :root {
+      --primary: #3a80e0;
+      --primary-light: #eaf3ff;
+      --accent: #005fcc;
+      --text-dark: #1e1e1e;
+      --text-light: #6c757d;
+      --bg: #f4f8ff;
+      --white: #ffffff;
+      --shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Inter", "Segoe UI", sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #dbe9ff, #f7faff);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* === Admin Panel Container === */
+    .admin-panel {
+      background: var(--white);
+      box-shadow: var(--shadow);
+      border-radius: 24px;
+      padding: 2.5rem;
+      width: 92%;
+      max-width: 960px;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+
+    .admin-panel::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 6px;
+      background: linear-gradient(to right, var(--primary), var(--accent));
+      border-radius: 20px 20px 0 0;
+    }
+
+    /* === Header Section === */
+    .panel-header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .loogo {
+      width: 110px;
+      height: 110px;
+      object-fit: cover;
+      border-radius: 50%;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+      margin-bottom: 1rem;
+    }
+
+    .panel-header h1 {
+      font-size: 1.9rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 0.4rem;
+    }
+
+    .panel-header p {
+      color: var(--text-light);
+      font-size: 1rem;
+    }
+
+    /* === Admin Action Cards === */
+    .panel-actions {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .action-card {
+      background: var(--primary-light);
+      border-radius: 16px;
+      padding: 1.5rem;
+      text-align: left;
+      box-shadow: var(--shadow);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .action-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Icon Circle */
+    .action-card .icon {
+      width: 45px;
+      height: 45px;
+      background: var(--primary);
+      color: var(--white);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      margin-bottom: 0.8rem;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    }
+
+    /* Headings and text */
+    .action-card h2 {
+      color: var(--accent);
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+    }
+
+    .action-card p {
+      color: var(--text-dark);
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+      line-height: 1.4;
+    }
+
+    /* Buttons */
+    .action-card button {
+      background: var(--accent);
+      color: var(--white);
+      border: none;
+      border-radius: 8px;
+      padding: 0.5rem 1rem;
+      cursor: pointer;
+      font-weight: 500;
+      transition: background 0.3s, transform 0.2s ease;
+    }
+
+    .action-card button:hover {
+      background: #004bb1;
+      transform: translateY(-2px);
+    }
+
+    /* === Bottom Section === */
+    .bottom-section {
+      text-align: center;
+      margin-top: 1.5rem;
+    }
+
+    .bottom-section img.loogo {
+      width: 90px;
+      margin-bottom: 0.7rem;
+    }
+
+    .bottom-actions {
+      display: flex;
+      justify-content: center;
+    }
+
+    .bottom-actions .back-btn {
+      background: var(--primary);
+      color: var(--white);
+      border: none;
+      border-radius: 10px;
+      padding: 0.6rem 1.3rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.2s ease;
+    }
+
+    .bottom-actions .back-btn:hover {
+      background: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    /* === Responsive === */
+    @media (max-width: 768px) {
+      .admin-panel {
+        padding: 1.5rem;
+      }
+      .panel-header h1 {
+        font-size: 1.6rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="admin-panel">
+    <header class="panel-header">
+      <img src="img/fix2.png" alt="Pathwise Branding" class="loogo" />
+      <h1>Administrator Control Panel</h1>
+      <p>Manage quizzes, recommendations, chatbot data, and system analytics.</p>
+    </header>
+
+    <section class="panel-actions">
+      <div class="action-card">
+        <div class="icon"><i data-lucide="book-open"></i></div>
+        <h2>Manage Quizzes</h2>
+        <p>Create, edit, or delete quizzes for Pathwise learners.</p>
+        <button onclick="openPage('quizzes.html')">Open Quiz Manager</button>
+      </div>
+
+      <div class="action-card">
+        <div class="icon"><i data-lucide="target"></i></div>
+        <h2>Career Recommendations</h2>
+        <p>Adjust academic, desire, and hobby weights for better recommendations.</p>
+        <button onclick="openPage('recommendations.html')">Open Career Rules</button>
+      </div>
+
+      <div class="action-card">
+        <div class="icon"><i data-lucide="bot"></i></div>
+        <h2>Chatbot Logs</h2>
+        <p>View and analyze chatbot interactions from students.</p>
+        <button onclick="openPage('chatlog.html')">View Logs</button>
+      </div>
+
+      <div class="action-card">
+        <div class="icon"><i data-lucide="settings"></i></div>
+        <h2>System Settings</h2>
+        <p>Manage admin permissions and platform configurations.</p>
+        <button onclick="openPage('settings.html')">Open Settings</button>
+      </div>
+
+      <div class="action-card">
+        <div class="icon"><i data-lucide="bar-chart-3"></i></div>
+        <h2>Data Analytics</h2>
+        <p>Manage dashboard metrics for field strength and performance.</p>
+        <button onclick="openPage('analytics.html')">Open Analytics Panel</button>
+      </div>
+    </section>
+
+    <section class="bottom-section">
+      <img src="img/fix.png" alt="Pathwise Footer Graphic" class="loogo" />
+      <div class="bottom-actions">
+        <button class="back-btn" onclick="openPage('dashboard.html')">⬅ Back to Dashboard</button>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    function openPage(url) {
+      window.location.href = url;
+    }
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    lucide.createIcons();
+
+  </script>
+  <script>
+  // Prevent unauthorized access
+  if (localStorage.getItem("isAdminLoggedIn") !== "true") {
+    window.location.href = "admin-login.html";
+  }
+
+  // Logout function
+  function logout() {
+    localStorage.removeItem("isAdminLoggedIn");
+    localStorage.removeItem("adminEmail");
+    window.location.href = "admin-login.html";
+  }
+</script>
+
+
+</body>
+</html>

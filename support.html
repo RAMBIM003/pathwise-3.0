@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PATHWISE - Sign Up</title>
+  <link rel="stylesheet" href="signup.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  <div class="signup-container">
+    
+    <!-- Top-right image -->
+    <div class="top-right-image">
+      <img src="img/goat.jpg" alt="Pathwise Logo" />
+    </div>
+
+    <div class="signup-box">
+      <div class="logo">
+        <h2>Join PATHWISE</h2>
+        <p>Create your free account and start your career journey.</p>
+      </div>
+
+      <form id="signupForm">
+        <input type="text" id="fullname" placeholder="Full Name" required />
+        <input type="email" id="email" placeholder="Email Address" required />
+        <input type="password" id="password" placeholder="Password" required />
+        <input type="password" id="confirmPassword" placeholder="Confirm Password" required />
+
+        <button type="submit">Sign Up</button>
+      </form>
+
+      <div class="form-footer">
+        <a href="login.html" class="signup-link">Already have an account? Log in</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- === Step 5: Firebase SDK & Script Integration === -->
+  <!-- Firebase SDKs (Modular v9) -->
+  <script type="module" src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js"></script>
+  <script type="module" src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js"></script>
+  <script type="module" src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js"></script>
+
+  <!-- Your Signup Script (Module Import) -->
+  <script type="module" src="signup.js"></script>
+</body>
+</html>

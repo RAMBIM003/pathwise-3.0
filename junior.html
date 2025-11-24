@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PATHWISE – Junior Scholar Evaluation (CBC Aligned)</title>
+  <link rel="stylesheet" href="junior.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+  <div class="container">
+    <header class="page-header">
+      <h1><i data-lucide="graduation-cap"></i> PATHWISE Junior Scholar Evaluation</h1>
+      <p class="subtitle">Aligned to KICD and CBC Pathways</p>
+    </header>
+
+    <!-- Intro Section -->
+    <section class="card intro-card">
+      <h2><i data-lucide="book"></i> Welcome to the Junior Scholar Section</h2>
+      <p>
+        Discover your academic strengths through the CBC lens! This section aligns with the
+        official KICD pathways—STEM, Social Sciences, and Arts & Sports Science—
+        helping you understand how your performance links to future career options.
+      </p>
+    </section>
+
+    <!-- Button to Show Evaluation -->
+    <div class="center-button">
+      <button id="evalToggleBtn" class="primary-button">
+        <i data-lucide="clipboard-list"></i> CBC JUNIOR EVALUATION TEST
+      </button>
+    </div>
+
+    <!-- Hidden Evaluation Form -->
+    <section id="juniorEvalSection" class="card hidden">
+      <h2><i data-lucide="book-open"></i> KJSEA Academic Data Entry</h2>
+      <p>Select up to <strong>10 subjects</strong> and rate each from <strong>1–5</strong> according to CBC levels.</p>
+      <p class="legend">
+        <strong>1:</strong> Emerging | 
+        <strong>2:</strong> Below Average | 
+        <strong>3:</strong> Meeting Expectations | 
+        <strong>4:</strong> Above Average | 
+        <strong>5:</strong> Exceeding Expectations
+      </p>
+
+      <form id="kjseaForm" class="form-section"></form>
+
+      <div class="center-button">
+        <button class="primary-button" type="button" onclick="calculateJuniorScores()">
+          <i data-lucide="bar-chart"></i> Generate Career Strengths
+        </button>
+      </div>
+
+      <div id="careerResultsArea" class="results-box hidden">
+        <h3><i data-lucide="award"></i> Career Strength Distribution</h3>
+        <canvas id="careerChart" height="120"></canvas>
+        <div id="careerResultsDisplay"></div>
+      </div>
+    </section>
+
+        <!-- CBC Pathway Insights -->
+    <section id="juniorInsights" class="card insights-card">
+      <h2><i data-lucide="lightbulb"></i> CBC Pathway Insights</h2>
+      <p class="section-intro">
+        Below are the three official KICD Senior School pathways and examples of related careers.
+      </p>
+
+      
+
+      <!-- 🔽 NEW BUTTON + DETAILS SECTION ADDED HERE -->
+      <div class="pathway-buttons">
+        <button id="btn-stem" class="primary-button">STEM</button>
+        <button id="btn-social" class="primary-button">Social Sciences</button>
+        <button id="btn-arts" class="primary-button">Arts & Sports Science</button>
+      </div>
+
+      <div id="content-stem" class="pathway-content hidden">
+        <h3>STEM (Science, Technology, Engineering & Mathematics)</h3>
+        <p><strong>Overview:</strong> For critical thinkers, innovators, and problem solvers who love science and numbers. STEM education fosters innovation, logic, and applied research.
+          <a href="https://assets.publishing.service.gov.uk/media/5c6c0ec740f0b647abb525a7/418_Benefits_of_STEM_Education.pdf" target="_blank">Read research on STEM education</a>.
+        </p>
+        <p><strong>Strong secondary subjects:</strong> Mathematics, Physics, Chemistry, Biology, Computer Science. Complementary: History, Business, Economics.</p>
+        <p><strong>Careers:</strong> Engineer, Doctor, Software Developer, Data Analyst, Biomedical Engineer, Geneticist.</p>
+      </div>
+
+      <div id="content-social" class="pathway-content hidden">
+        <h3>Social Sciences</h3>
+        <p><strong>Overview:</strong> For learners who enjoy understanding people, leadership, and communication. Builds communication, leadership, and critical thinking.
+          <a href="https://www.bestcolleges.com/careers/humanities-and-social-sciences/" target="_blank">Explore Social Science careers</a>.
+        </p>
+        <p><strong>Strong secondary subjects:</strong> English, Kiswahili, Social Studies, CRE/IRE, Business Studies, History, Geography, Sociology, Philosophy.</p>
+        <p><strong>Careers:</strong> Teacher, Lawyer, Journalist, Economist, Politician, Anthropologist, Sociologist, Public Relations Officer.</p>
+      </div>
+
+      <div id="content-arts" class="pathway-content hidden">
+        <h3>Arts & Sports Science</h3>
+        <p><strong>Overview:</strong> For creative and expressive learners who communicate through art, design, or performance. Encourages creativity, teamwork, and discipline.
+          <a href="https://jujapreparatory.ac.ke/preparing-for-the-future-understanding-the-cbc-structure-and-senior-secondary-pathways/" target="_blank">Read more about Arts & Sports pathways</a>.
+        </p>
+        <p><strong>Strong secondary subjects:</strong> Art & Design, Music, Physical Education, Performing Arts, Sports Science. Optional: Athletics, Gymnastics, Outdoor Pursuits.</p>
+        <p><strong>Careers:</strong> Designer, Musician, Fashion Artist, Athlete, Coach, Sports Manager, Media Personnel.</p>
+      </div>
+      <!-- 🔼 END OF NEW SECTION -->
+    </section>
+          <!-- 📊 CBC Pathway Analytics Section -->
+      <div class="analytics-section">
+        <h3><i data-lucide="bar-chart-3"></i> Pathway Performance Analytics</h3>
+        <p>Here are data analytics of their performances throughout the country, showing general interest and achievement trends across the three CBC pathways.</p>
+
+        <div class="charts-grid">
+          <div class="chart-box">
+            <canvas id="pathwayLineChart"></canvas>
+          </div>
+          <div class="chart-box">
+            <canvas id="pathwayPieChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+
+
+    <!-- Floating Decorative Images -->
+    <div class="floating-images">
+      <button class="img-btn bottom-left">
+        <img src="img/bit.png" alt="Junior Insight Icon" />
+      </button>
+      <button class="img-btn top-right">
+        <img src="img/biit.png" alt="Junior Insight Icon" />
+      </button>
+    </div>
+  </div>
+
+  <script src="junior.js"></script>
+  <script>lucide.createIcons();</script>
+  <script>
+  const btnStem = document.getElementById('btn-stem');
+  const btnSocial = document.getElementById('btn-social');
+  const btnArts = document.getElementById('btn-arts');
+  const contentStem = document.getElementById('content-stem');
+  const contentSocial = document.getElementById('content-social');
+  const contentArts = document.getElementById('content-arts');
+
+  function hideAll() {
+    contentStem.classList.add('hidden');
+    contentSocial.classList.add('hidden');
+    contentArts.classList.add('hidden');
+  }
+
+  btnStem.addEventListener('click', () => { hideAll(); contentStem.classList.remove('hidden'); });
+  btnSocial.addEventListener('click', () => { hideAll(); contentSocial.classList.remove('hidden'); });
+  btnArts.addEventListener('click', () => { hideAll(); contentArts.classList.remove('hidden'); });
+</script>
+<script>
+  // ====== Chart.js Data Section ======
+  const ctxLine = document.getElementById('pathwayLineChart').getContext('2d');
+  const ctxPie = document.getElementById('pathwayPieChart').getContext('2d');
+
+  // 📈 Line Chart - Trends over years (sample data)
+  new Chart(ctxLine, {
+    type: 'line',
+    data: {
+      labels: ['2021', '2022', '2023', '2024', '2025'],
+      datasets: [
+        {
+          label: 'STEM',
+          data: [70, 75, 80, 82, 88],
+          borderColor: '#2563eb',
+          borderWidth: 2,
+          tension: 0.3,
+          fill: false
+        },
+        {
+          label: 'Social Sciences',
+          data: [60, 63, 67, 70, 72],
+          borderColor: '#10b981',
+          borderWidth: 2,
+          tension: 0.3,
+          fill: false
+        },
+        {
+          label: 'Arts & Sports Science',
+          data: [45, 50, 55, 59, 63],
+          borderColor: '#f59e0b',
+          borderWidth: 2,
+          tension: 0.3,
+          fill: false
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: { position: 'bottom' },
+        title: {
+          display: true,
+          text: 'National Pathway Performance Trends (2021–2025)'
+        }
+      },
+      scales: {
+        y: {
+          beginAtZero: true,
+          title: { display: true, text: 'Performance Index (%)' }
+        }
+      }
+    }
+  });
+
+  // 🥧 Pie Chart - National Distribution (sample data)
+  new Chart(ctxPie, {
+    type: 'pie',
+    data: {
+      labels: ['STEM', 'Social Sciences', 'Arts & Sports Science'],
+      datasets: [
+        {
+          data: [45, 35, 20],
+          backgroundColor: ['#2563eb', '#10b981', '#f59e0b']
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: { position: 'bottom' },
+        title: {
+          display: true,
+          text: 'Current National Distribution by Pathway (%)'
+        }
+      }
+    }
+  });
+</script>
+
+
+</body>
+</html>
+
+

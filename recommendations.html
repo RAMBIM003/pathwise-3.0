@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PATHWISE | Course Recommendation</title>
+  <link rel="stylesheet" href="recommendations.css" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+  <div class="rec-container fade-in">
+
+    <!-- HEADER -->
+    <header class="rec-header">
+      <h1><i data-lucide="graduation-cap"></i> Course Recommendation Form</h1>
+      <img src="img/recco1.png" alt="Pathwise Logo" class="rec-logo">
+      <p>Provide your academic, interest, and personality details to receive personalized course recommendations tailored to your strengths and passions.</p>
+    </header>
+
+    <!-- FORM BODY -->
+    <form id="recForm" class="rec-form">
+
+      <!-- SECTION 1 -->
+      <section class="rec-section">
+        <h2><i data-lucide="user"></i> Personal & Academic Information</h2>
+        <div class="rec-grid">
+          <label>Full Name<input name="fullname" type="text" required></label>
+          <label>Date of Birth<input name="dob" type="date" required></label>
+          <label>Gender
+            <select name="gender" required>
+              <option value="">Select</option>
+              <option>Female</option>
+              <option>Male</option>
+              <option>Other</option>
+            </select>
+          </label>
+          <label>Institution<input name="institution" type="text" required></label>
+          <label>Level of Education<input name="level" type="text" placeholder="e.g. Form 4 / Diploma" required></label>
+          <label>KCSE Grade / GPA<input name="grade" type="text" placeholder="e.g. B+, 3.8" required></label>
+          <label>Favourite Subjects<input name="favs" type="text" placeholder="e.g. Math, Biology"></label>
+          <label>Least Favourite Subjects<input name="leastfavs" type="text" placeholder="Optional"></label>
+        </div>
+      </section>
+
+      <!-- 🆕 NEW SECTION: Evaluation Test Percentage -->
+      <section class="rec-section">
+        <h2><i data-lucide="percent"></i> Evaluation Test Percentage</h2>
+        <p class="muted">Enter your overall evaluation percentages per field (total must equal 100%).</p>
+        <table class="rec-table eval-table">
+          <thead>
+            <tr>
+              <th>Field</th>
+              <th>Percentage (%)</th>
+            </tr>
+          </thead>
+          <tbody id="evalBody"><!-- JS builds these rows dynamically --></tbody>
+          <tfoot>
+            <tr>
+              <td><strong>Total</strong></td>
+              <td><span id="evalTotal">0%</span></td>
+            </tr>
+          </tfoot>
+        </table>
+        <p id="evalWarning" class="eval-warning hidden">⚠️ Total must be exactly 100%.</p>
+      </section>
+
+      <!-- SECTION 2 -->
+      <section class="rec-section">
+        <h2><i data-lucide="target"></i> Field Interests & Aptitude</h2>
+        <p class="muted">Rate your interest (1–5) and input your aptitude score (%) for each field.</p>
+        <table class="rec-table">
+          <thead>
+            <tr>
+              <th>Field</th>
+              <th>Interest (1–5)</th>
+              <th>Aptitude (%)</th>
+            </tr>
+          </thead>
+          <tbody id="fieldsBody"><!-- JS builds these rows dynamically --></tbody>
+        </table>
+      </section>
+
+      <!-- SECTION 3 -->
+      <section class="rec-section">
+        <h2><i data-lucide="smile"></i> Personality & Skills</h2>
+        <div class="rec-grid">
+          <label>I enjoy helping others.
+            <select name="p_help">
+              <option value="1">1</option><option value="2">2</option>
+              <option value="3">3</option><option value="4">4</option>
+              <option value="5">5</option>
+            </select>
+          </label>
+          <label>I like working with numbers.
+            <select name="p_logic">
+              <option value="1">1</option><option value="2">2</option>
+              <option value="3">3</option><option value="4">4</option>
+              <option value="5">5</option>
+            </select>
+          </label>
+          <label>I’m creative or artistic.
+            <select name="p_creative">
+              <option value="1">1</option><option value="2">2</option>
+              <option value="3">3</option><option value="4">4</option>
+              <option value="5">5</option>
+            </select>
+          </label>
+          <label>I like managing people or projects.
+            <select name="p_manage">
+              <option value="1">1</option><option value="2">2</option>
+              <option value="3">3</option><option value="4">4</option>
+              <option value="5">5</option>
+            </select>
+          </label>
+          <label>I enjoy solving complex problems.
+            <select name="p_tech">
+              <option value="1">1</option><option value="2">2</option>
+              <option value="3">3</option><option value="4">4</option>
+              <option value="5">5</option>
+            </select>
+          </label>
+        </div>
+      </section>
+
+      <!-- BUTTONS -->
+      <div class="rec-actions">
+        <button type="button" id="submitBtn" class="btn-primary">
+          <i data-lucide="sparkles"></i> Generate
+        </button>
+        <button type="button" id="saveBtn" class="btn-secondary">
+          <i data-lucide="save"></i> Save
+        </button>
+        <button type="button" id="resetBtn" class="btn-secondary">
+          <i data-lucide="rotate-ccw"></i> Reset
+        </button>
+      </div>
+
+    </form>
+
+    <!-- RESULTS CARD -->
+    <div id="resultCard" class="hidden rec-results">
+      <div id="summary"></div>
+      <div id="fieldScores"></div>
+      <div id="courseList"></div>
+    </div>
+
+    <!-- RETURN -->
+    <div class="rec-footer">
+      <a href="dashboard.html" class="return-btn"><i data-lucide="arrow-left"></i> Return to Dashboard</a>
+    </div>
+
+  </div>
+
+  <script>
+    lucide.createIcons();
+  </script>
+  <script src="recommendations.js"></script>
+</body>
+</html>
+

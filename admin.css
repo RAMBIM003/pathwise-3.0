@@ -1,0 +1,174 @@
+/* === PATHWISE ADMIN PANEL (Clean + Professional) === */
+
+:root {
+  --primary: #4a90e2;
+  --primary-light: #eaf3ff;
+  --accent: #007bff;
+  --text-dark: #1e1e1e;
+  --text-light: #6c757d;
+  --bg: #f9fbff;
+  --white: #ffffff;
+  --shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Inter", "Segoe UI", sans-serif;
+}
+
+body {
+  background-color: var(--bg);
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* === Sidebar === */
+.sidebar {
+  background-color: var(--primary);
+  color: var(--white);
+  width: 250px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 2rem 1rem;
+}
+
+.logo {
+  text-align: center;
+}
+
+.logo img {
+  width: 60px;
+  margin-bottom: 0.5rem;
+}
+
+.logo h2 {
+  font-weight: 600;
+  font-size: 1.3rem;
+}
+
+.sidebar nav ul {
+  list-style: none;
+  margin-top: 2rem;
+}
+
+.sidebar nav ul li {
+  margin-bottom: 1.2rem;
+}
+
+.sidebar nav ul li a {
+  text-decoration: none;
+  color: var(--white);
+  font-weight: 500;
+  transition: opacity 0.2s ease;
+}
+
+.sidebar nav ul li a:hover {
+  opacity: 0.8;
+}
+
+.bottom-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-top: 2rem;
+}
+
+.back-btn,
+.login-btn {
+  background: #ffffff22;
+  color: var(--white);
+  border: none;
+  border-radius: 8px;
+  padding: 0.6rem 1rem;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background 0.3s;
+}
+
+.back-btn:hover,
+.login-btn:hover {
+  background: #ffffff44;
+}
+
+/* === Main Content === */
+.main {
+  flex: 1;
+  padding: 2rem;
+  overflow-y: auto;
+}
+
+.admin-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.admin-header h1 {
+  color: var(--text-dark);
+  font-size: 1.8rem;
+}
+
+.admin-header p {
+  color: var(--text-light);
+}
+
+.admin-status {
+  font-weight: bold;
+  color: var(--primary);
+  background: var(--primary-light);
+  padding: 0.4rem 0.8rem;
+  border-radius: 8px;
+}
+
+/* === Cards === */
+.admin-sections {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.admin-card {
+  background: var(--white);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  padding: 1.5rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.admin-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.08);
+}
+
+.admin-card h2 {
+  margin-bottom: 0.8rem;
+  color: var(--text-dark);
+  font-size: 1.2rem;
+}
+
+.admin-card p {
+  color: var(--text-light);
+  font-size: 0.95rem;
+  margin-bottom: 1rem;
+  line-height: 1.4;
+}
+
+.admin-card button {
+  background-color: var(--accent);
+  color: var(--white);
+  border: none;
+  border-radius: 10px;
+  padding: 0.6rem 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.admin-card button:hover {
+  background-color: #005fcc;
+}

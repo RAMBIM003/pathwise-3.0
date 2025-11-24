@@ -1,0 +1,417 @@
+/* === PATHWISE EVALUATION — Complete Modernized Theme === */
+
+:root {
+  --primary: #2563eb;
+  --primary-dark: #1e3a8a;
+  --accent: #1abc9c;
+  --secondary: #22c55e;
+  --text-main: #1e293b;
+  --text-muted: #64748b;
+  --bg-main: #f9fafb;
+  --card-bg: #ffffff;
+  --border: #e2e8f0;
+  --radius: 14px;
+  --shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+  --soft-shadow: 0 3px 10px rgba(37, 99, 235, 0.08);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Inter", system-ui, sans-serif;
+}
+
+body {
+  background: var(--bg-main);
+  color: var(--text-main);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
+  padding: 40px 20px;
+  animation: fadeIn 0.6s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.container {
+  max-width: 1300px;
+  width: 100%;
+}
+
+/* === Header === */
+.quiz-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 2px solid var(--border);
+  padding-bottom: 1.2rem;
+  margin-bottom: 2.5rem;
+}
+
+.quiz-header h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--primary-dark);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.quiz-header p {
+  color: var(--text-muted);
+  margin-top: 8px;
+}
+
+/* === Logos === */
+.header-logos {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.header-logo {
+  width: 80px;
+  height: 80px;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: var(--soft-shadow);
+  padding: 6px;
+  transition: all 0.3s ease;
+}
+.header-logo:hover {
+  transform: translateY(-4px) scale(1.05);
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.25);
+}
+
+/* === Welcome Section === */
+.welcome-card {
+  text-align: center;
+  max-width: 900px;
+  margin: 0 auto 40px;
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 35px 40px;
+  box-shadow: var(--shadow);
+}
+
+.welcome-card h2 {
+  color: var(--primary-dark);
+  font-size: 1.5rem;
+  margin-bottom: 18px;
+}
+
+.welcome-card p, .welcome-card li {
+  color: var(--text-muted);
+  font-size: 1rem;
+  margin-bottom: 10px;
+  line-height: 1.6;
+}
+
+.welcome-card ul {
+  list-style-type: disc;
+  padding-left: 25px;
+  text-align: left;
+  margin: 12px 0;
+}
+
+/* === Navigation Buttons (KCSE / KJSEA / Aptitude) === */
+#buttonWrapper {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-bottom: 35px;
+  flex-wrap: wrap;
+}
+
+.nav-btn {
+  background: var(--primary);
+  color: #fff;
+  padding: 14px 30px;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 600;
+  box-shadow: var(--soft-shadow);
+  transition: all 0.3s ease;
+}
+
+.nav-btn:hover {
+  background: var(--primary-dark);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 18px rgba(37, 99, 235, 0.25);
+}
+
+.nav-btn.secondary {
+  background: var(--secondary);
+}
+
+.nav-btn.secondary:hover {
+  background: #16a34a;
+}
+
+/* === Test Layout === */
+#testWrapper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+}
+
+.test-column {
+  flex: 1;
+  min-width: 46%;
+}
+
+/* === Form Card (KCSE / KJSEA) === */
+.form-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 25px 30px;
+  box-shadow: var(--shadow);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.form-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+.form-card h2 {
+  color: var(--primary);
+  font-weight: 600;
+  border-bottom: 2px solid var(--border);
+  padding-bottom: 10px;
+  margin-bottom: 15px;
+}
+
+/* === Input Fields === */
+.input-group {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+  border-bottom: 1px dotted #e2e8f0;
+  padding-bottom: 6px;
+}
+
+.input-group label {
+  flex: 1;
+  font-weight: 500;
+  color: var(--text-main);
+}
+
+.input-group input,
+.input-group select {
+  flex: 1;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px;
+  font-size: 0.95rem;
+  background: #fff;
+  transition: border-color 0.2s;
+}
+
+.input-group input:focus,
+.input-group select:focus {
+  border-color: var(--primary);
+  outline: none;
+}
+
+/* === KJSEA Subject List === */
+#kjseaForm .input-group {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  background: #f8fafc;
+  padding: 10px 15px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  transition: all 0.3s ease;
+}
+#kjseaForm .input-group:hover {
+  background: #eef2ff;
+  border-color: var(--primary);
+}
+
+/* === Test Blocks (Aptitude, Interest, Personality, Situational) === */
+.assessment-block {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--soft-shadow);
+  padding: 25px;
+  margin-bottom: 30px;
+  transition: all 0.3s ease;
+}
+.assessment-block:hover {
+  transform: translateY(-3px);
+  border-color: var(--primary);
+  box-shadow: 0 8px 25px rgba(37, 99, 235, 0.15);
+}
+.assessment-block h3 {
+  color: var(--primary-dark);
+  font-size: 1.25rem;
+  margin-bottom: 18px;
+  position: relative;
+}
+.assessment-block h3::after {
+  content: "";
+  display: block;
+  width: 60px;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--primary);
+  margin-top: 6px;
+}
+
+/* === Questions === */
+.question {
+  margin-bottom: 18px;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed var(--border);
+}
+
+.question p {
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: var(--text-main);
+}
+
+.question label {
+  display: block;
+  padding: 5px 10px;
+  margin-bottom: 6px;
+  border-radius: 8px;
+  transition: background 0.25s ease, color 0.25s ease;
+  cursor: pointer;
+  color: var(--text-muted);
+}
+
+.question label:hover {
+  background: #eff6ff;
+  color: var(--primary-dark);
+}
+
+.question input[type="radio"] {
+  margin-right: 8px;
+  accent-color: var(--primary);
+}
+
+/* === Rating Inputs === */
+.rating label {
+  margin-right: 10px;
+  color: var(--text-muted);
+  font-weight: 500;
+  cursor: pointer;
+}
+.rating input[type="radio"] {
+  accent-color: var(--accent);
+}
+
+/* === Buttons === */
+button {
+  margin-top: 22px;
+  padding: 12px 25px;
+  border: none;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+button.primary-button {
+  background: var(--primary);
+  color: #fff;
+}
+button.primary-button:hover {
+  background: var(--primary-dark);
+  transform: translateY(-2px);
+}
+button.final-return-button {
+  background: var(--secondary);
+  color: #fff;
+  font-weight: 600;
+  padding: 14px 32px;
+  font-size: 1.1rem;
+}
+button.final-return-button:hover {
+  background: #16a34a;
+  transform: translateY(-2px);
+}
+
+/* === Results === */
+.results-box {
+  background: #f0f7ff;
+  border: 1px solid #cfe1ff;
+  border-radius: var(--radius);
+  padding: 25px;
+  margin-top: 30px;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+.results-box h3 {
+  color: var(--primary-dark);
+  margin-bottom: 15px;
+}
+.results-box table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.results-box th, .results-box td {
+  padding: 10px 8px;
+  border-bottom: 1px solid #e2e8f0;
+  text-align: left;
+}
+.results-box th {
+  background: #f8fafc;
+  color: var(--primary-dark);
+  font-weight: 600;
+}
+.results-box tr:hover td {
+  background: #eef2ff;
+}
+
+/* === Score Bars === */
+.score-bar {
+  width: 100%;
+  height: 8px;
+  border-radius: 4px;
+  background: #e2e8f0;
+  overflow: hidden;
+}
+.score-fill {
+  height: 8px;
+  border-radius: 4px;
+  background: var(--primary);
+  transition: width 0.4s ease;
+}
+
+/* === Responsive === */
+@media (max-width: 900px) {
+  #testWrapper {
+    flex-direction: column;
+  }
+  .test-column {
+    min-width: 100%;
+  }
+  .quiz-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+  .header-logos {
+    justify-content: flex-start;
+  }
+  #buttonWrapper {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+

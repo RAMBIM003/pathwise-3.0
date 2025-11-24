@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pathwise AI Chat Logs</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f2f2f2;
+      margin: 0;
+      padding: 0;
+    }
+    h1 {
+      text-align: center;
+      margin-top: 20px;
+    }
+    #logs {
+      max-width: 800px;
+      margin: 20px auto;
+      background: #fff;
+      padding: 15px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      height: 70vh;
+      overflow-y: scroll;
+    }
+    .chat-entry {
+      padding: 8px 10px;
+      margin-bottom: 10px;
+      border-radius: 8px;
+      display: flex;
+      gap: 10px;
+    }
+    .user {
+      background: #d1e7ff;
+      justify-content: flex-start;
+    }
+    .bot {
+      background: #ffdede;
+      justify-content: flex-start;
+    }
+    .timestamp {
+      font-size: 0.8em;
+      color: #555;
+      margin-left: auto;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Pathwise AI Chat Logs</h1>
+<div id="logs">Loading chat logs...</div>
+
+<!-- Firebase -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.3/firebase-app.js";
+import { getFirestore, collection, query, orderBy, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.3/firebase-firestore.js";
+
+// Firebase configuration
+const firebaseConfig = {
+  apiKey: "AIzaSyBA023tlqkQsC-SCJqDKaaMhhWRt1MCb8I",
+  authDomain: "pathwise-29353.firebaseapp.com",
+  projectId: "pathwise-29353",
+  storageBucket: "pathwise-29353.firebasestorage.app",
+  messagingSenderId: "619214076771",
+  appId: "1:619214076771:web:33072dddb95374ac277156"
+};
+
+// Initialize Firebase
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+// DOM
+const logsEl = document.getElementById("logs");
+
+// Query chatLogs collection, ordered by timestamp
+const chatQuery = query(collection(db, "chatLogs"), orderBy("timestamp"));
+
+// Listen in real-time
+onSnapshot(chatQuery, (snapshot) => {
+  logsEl.innerHTML = ""; // Clear current logs
+  snapshot.forEach(doc => {
+    const { role, text, timestamp } = doc.data();
+    const timeStr = timestamp ? new Date(timestamp.seconds * 1000).toLocaleString() : "";
+    const entryEl = document.createElement("div");
+    entryEl.className = `chat-entry ${role}`;
+    entryEl.innerHTML = `<strong>${role.toUpperCase()}:</strong> ${text}<span class="timestamp">${timeStr}</span>`;
+    logsEl.appendChild(entryEl);
+  });
+  logsEl.scrollTop = logsEl.scrollHeight; // auto-scroll
+});
+</script>
+
+</body>
+</html>

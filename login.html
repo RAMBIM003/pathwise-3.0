@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PATHWISE - User Login</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <div class="login-container">
+    <div class="login-box">
+      <h2>Login to Your Account</h2>
+
+      <form id="loginForm">
+        <input type="email" id="email" placeholder="Email Address" required />
+        <input type="password" id="password" placeholder="Password" required />
+        <button type="submit">Login</button>
+      </form>
+
+      <div class="form-footer">
+        <a href="forgot-password.html" class="forgot-password">Forgot Password?</a>
+      </div>
+    </div>
+  </div>
+
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.0/firebase-app.js";
+    import { getAuth, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.14.0/firebase-auth.js";
+
+    
+ const firebaseConfig = {
+  apiKey: "AIzaSyBA023tlqkQsC-SCJqDKaaMhhWRt1MCb8I",
+  authDomain: "pathwise-29353.firebaseapp.com",
+  projectId: "pathwise-29353",
+  storageBucket: "pathwise-29353.appspot.com", 
+  messagingSenderId: "619214076771",
+  appId: "1:619214076771:web:33072dddb95374ac277156",
+  measurementId: "G-GH2KC2J7CV"
+};
+
+
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+
+    document.getElementById("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value;
+
+      try {
+        const userCredential = await signInWithEmailAndPassword(auth, email, password);
+        const user = userCredential.user;
+
+        alert(`✅ Welcome back, ${user.displayName || "Pathwise User"}!`);
+        window.location.href = "dashboard.html"; // redirect on success
+      } catch (error) {
+        console.error("Login error:", error);
+        alert(`❌ ${error.code}: ${error.message}`);
+      }
+    });
+  </script>
+</body>
+</html>
+

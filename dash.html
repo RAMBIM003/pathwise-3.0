@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PATHWISE - Dashboard</title>
+  <link rel="stylesheet" href="dash.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <div class="dashboard-container">
+
+    <!-- === DASHBOARD HEADER === -->
+    <header class="dashboard-header">
+      <h1><i data-lucide="layout-dashboard"></i> PATHWISE Student Dashboard</h1>
+      <p>Welcome to your academic and career guidance hub — designed to track progress, feedback, and career pathways.</p>
+      <header>
+        <div class="dash-logo">
+          <img src="img/dash.png" alt="Dashboard Logo">
+        </div>
+      </header>
+    </header>
+
+    <!-- === DASHBOARD CARDS === -->
+    <section class="cards">
+      <div class="card" onclick="showSection('progressTracker')">
+        <i data-lucide="bar-chart-3"></i><br> Progress Tracker <span>Track your performance</span>
+      </div>
+      <div class="card" onclick="showSection('feedbackInsights')">
+        <i data-lucide="brain"></i><br> Feedback & Insights <span>Analyze academic trends</span>
+      </div>
+      <div class="card" onclick="showSection('careerInsights')">
+        <i data-lucide="target"></i><br> Career Insights <span>Explore market-ready fields</span>
+      </div>
+    </section>
+
+    <!-- === PROGRESS TRACKER === -->
+    <section id="progressTracker" class="hidden">
+      <h2><i data-lucide="bar-chart"></i> Academic Progress Tracker</h2>
+      <p>Enter your subjects and visualize your growth through smart charts.</p>
+
+      <form id="unitForm">
+        <div id="unitInputs">
+          <label>Unit 1:
+            <input type="text" name="unitName[]" placeholder="Subject Name">
+            <select name="unitGrade[]">
+              <option value="">Select Grade</option>
+              <option value="A">A</option>
+              <option value="B">B</option>
+              <option value="C">C</option>
+              <option value="D">D</option>
+              <option value="F">F (Retake)</option>
+              <option value="I">I (Incomplete)</option>
+            </select>
+          </label>
+        </div>
+        <button type="button" onclick="addUnit()">+ Add Unit</button>
+        <button type="button" onclick="updateProgressChart()">Generate Chart</button>
+      </form>
+
+      <canvas id="progressChart"></canvas>
+      <button onclick="backToDashboard()" class="back-btn"><i data-lucide="arrow-left"></i> Return to Dashboard</button>
+    </section>
+
+    <!-- === FEEDBACK & INSIGHTS === -->
+    <section id="feedbackInsights" class="hidden">
+      <h2><i data-lucide="lightbulb"></i> Feedback & Insights</h2>
+      <p>Get analytical feedback and visual summaries of your academic data.</p>
+
+      <canvas id="feedbackChart"></canvas>
+      <div id="semesterInsights" class="insights-box"></div>
+      <button onclick="backToDashboard()" class="back-btn"><i data-lucide="arrow-left"></i> Return to Dashboard</button>
+    </section>
+
+ 
+    <!-- === CAREER INSIGHTS === -->
+<section id="careerInsights" class="hidden">
+  <h2><i data-lucide="target"></i> Career Insights</h2>
+  <p>Explore various career fields, their market relevance, and learning pathways based on your strengths and academic interests.</p>
+
+  <!-- === CAREER INSIGHTS FIELDS === -->
+  <div class="career-container">
+
+    <!-- Category 1 -->
+    <div class="career-category">
+      <h3><i data-lucide="music"></i> MUSIC & DRAMA / PERFORMING ARTS</h3>
+      <table class="career-table">
+        <thead><tr><th>Rank</th><th>Course</th><th>Market Insight</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>B.A. Sound Design & Production</td><td>Very relevant for film, events, church tech, podcasts, YouTube, and radio industries.</td></tr>
+          <tr><td>2</td><td>B.A. Music Technology</td><td>Demand in music production, studio management, live sound, and DJing.</td></tr>
+          <tr><td>3</td><td>Diploma in Sound Engineering</td><td>Highly employable in events, media houses, and studios.</td></tr>
+          <tr><td>4</td><td>Certificate in Live Sound & Event Audio</td><td>Entry-level for live event technicians.</td></tr>
+          <tr><td>5</td><td>B.F.A. Performing Arts</td><td>Combines creative and practical skills; useful for performance, directing, and teaching.</td></tr>
+          <tr><td>6</td><td>B.A. Drama & Theatre Studies</td><td>Moderate employability; teaching and stage management.</td></tr>
+          <tr><td>7</td><td>B.A. Musical Theatre</td><td>Niche but growing; relevant for stage productions and academies.</td></tr>
+          <tr><td>8</td><td>Diploma in Theatre Arts</td><td>Moderate demand; useful for community arts programs.</td></tr>
+          <tr><td>9</td><td>Certificate in Acting & Voice</td><td>Good for beginners entering performance or media.</td></tr>
+          <tr><td>10</td><td>B.A. Music (General)</td><td>General theory/education — less practical industry use.</td></tr>
+          <tr><td>11</td><td>B.Mus (Bachelor of Music)</td><td>More academic and less applied; teaching or research.</td></tr>
+          <tr><td>12</td><td>B.A. Music Composition</td><td>Niche — useful only for composers, arrangers, educators.</td></tr>
+          <tr><td>13</td><td>Certificate in Stage Management</td><td>Narrow scope unless attached to large productions.</td></tr>
+          <tr><td>14</td><td>Diploma in Music Performance</td><td>Performance-only; very competitive market.</td></tr>
+          <tr><td>15</td><td>M.A. Music Therapy</td><td>Niche but promising — limited institutions in Kenya.</td></tr>
+          <tr><td>16</td><td>Postgraduate Diploma in Performing Arts Management</td><td>Small market; relevant for arts administrators only.</td></tr>
+          <tr><td>17</td><td>M.A. Arts Administration</td><td>Small job pool, mostly NGOs or art councils.</td></tr>
+          <tr><td>18</td><td>M.A. Music / M.F.A. Theatre / M.A. Drama Education</td><td>Valuable academically; limited demand outside teaching.</td></tr>
+          <tr><td>19</td><td>Postgraduate Diploma in Music Production</td><td>Useful for producers; similar to diploma-level training.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Category 2 -->
+    <div class="career-category">
+      <h3><i data-lucide="hotel"></i> HOSPITALITY / TOURISM / EVENTS</h3>
+      <table class="career-table">
+        <thead><tr><th>Rank</th><th>Course</th><th>Market Insight</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>B.Sc. Hospitality Management</td><td>Top-tier employability — hotels, resorts, airlines, management.</td></tr>
+          <tr><td>2</td><td>B.Sc. Event Management</td><td>Strong market with event and wedding industries booming.</td></tr>
+          <tr><td>3</td><td>B.Sc. Tourism Management</td><td>Relevant to domestic and regional tourism revival.</td></tr>
+          <tr><td>4</td><td>B.H.T.M (Hospitality & Tourism Management)</td><td>Broad skillset, good mobility across sectors.</td></tr>
+          <tr><td>5</td><td>B.A. Hotel & Resort Management</td><td>Still strong in coastal and urban centers.</td></tr>
+          <tr><td>6</td><td>B.Sc. Culinary Arts Management</td><td>Niche but practical — catering, restaurants, entrepreneurship.</td></tr>
+          <tr><td>7</td><td>Diploma in Hospitality Management</td><td>Practical and employable at entry-level.</td></tr>
+          <tr><td>8</td><td>Diploma in Event Management</td><td>Demand in event firms and hotels.</td></tr>
+          <tr><td>9</td><td>Diploma in Tourism & Travel Operations</td><td>Moderate demand; tied to airline/tourism recovery.</td></tr>
+          <tr><td>10</td><td>Certificate in Event Planning & Coordination</td><td>Good for freelancers.</td></tr>
+          <tr><td>11</td><td>Certificate in Hotel / Kitchen Operations</td><td>Entry-level; suitable for direct employment.</td></tr>
+          <tr><td>12</td><td>Diploma in Food & Beverage Management</td><td>Good for restaurant and catering sectors.</td></tr>
+          <tr><td>13</td><td>Executive Diploma in Luxury Hotel Management</td><td>Elite, but limited local application.</td></tr>
+          <tr><td>14</td><td>Postgraduate Diploma in Hospitality & Tourism</td><td>Useful for management advancement.</td></tr>
+          <tr><td>15</td><td>M.Sc. Hospitality / Tourism / Event / International Hospitality</td><td>Strong for senior roles.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Category 3 -->
+    <div class="career-category">
+      <h3><i data-lucide="briefcase"></i> BUSINESS / COMMERCE / MANAGEMENT</h3>
+      <table class="career-table">
+        <thead><tr><th>Rank</th><th>Course</th><th>Market Insight</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Bachelor of Commerce (B.Com)</td><td>Universal employability.</td></tr>
+          <tr><td>2</td><td>Bachelor of Business Administration (BBA)</td><td>Versatile; managerial and entrepreneurial roles.</td></tr>
+          <tr><td>3</td><td>B.Sc. Accounting / Finance</td><td>High market demand.</td></tr>
+          <tr><td>4</td><td>B.Sc. Supply Chain Management</td><td>Growing logistics and trade sector.</td></tr>
+          <tr><td>5</td><td>B.Sc. Human Resource Management</td><td>HR departments across sectors.</td></tr>
+          <tr><td>6</td><td>B.Sc. Marketing</td><td>Strong digital and brand sector demand.</td></tr>
+          <tr><td>7</td><td>B.Sc. Entrepreneurship</td><td>High startup and SME potential.</td></tr>
+          <tr><td>8</td><td>B.Sc. International Business</td><td>Growing with EAC and AfCFTA trade expansion.</td></tr>
+          <tr><td>9</td><td>Diploma in Accounting / Business Management</td><td>Highly employable practical programs.</td></tr>
+          <tr><td>10</td><td>Diploma in Marketing / Supply Chain</td><td>SME and corporate use.</td></tr>
+          <tr><td>11</td><td>Certificate in Digital Marketing / Admin</td><td>Short-term skill boost.</td></tr>
+          <tr><td>12</td><td>MBA</td><td>Excellent for senior management.</td></tr>
+          <tr><td>13</td><td>M.Sc. Finance / Strategic Management</td><td>Specialized executive advancement.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Category 4 -->
+    <div class="career-category">
+      <h3><i data-lucide="cpu"></i> TECH & SCIENCE</h3>
+      <table class="career-table">
+        <thead><tr><th>Rank</th><th>Course</th><th>Market Insight</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>B.Sc. Computer Science</td><td>Top-tier demand across Kenya.</td></tr>
+          <tr><td>2</td><td>B.Eng. / B.Sc. Software Engineering</td><td>High-paying roles locally and abroad.</td></tr>
+          <tr><td>3</td><td>B.Sc. Data Science / AI & ML</td><td>Explosive growth in 2025.</td></tr>
+          <tr><td>4</td><td>B.Sc. Cybersecurity</td><td>Massive institutional demand.</td></tr>
+          <tr><td>5</td><td>B.Sc. IT / Information Systems</td><td>Strong corporate IT roles.</td></tr>
+          <tr><td>6</td><td>B.Sc. Electrical / Computer Engineering</td><td>High in telecoms and manufacturing.</td></tr>
+          <tr><td>7</td><td>B.Sc. Biomedical Engineering</td><td>Growing medical tech sector.</td></tr>
+          <tr><td>8</td><td>B.Sc. Actuarial Science</td><td>Competitive but valuable in analytics.</td></tr>
+          <tr><td>9</td><td>Diploma in Software Dev / IT / Cybersecurity</td><td>Great tech entry points.</td></tr>
+          <tr><td>10</td><td>B.Sc. Environmental Science / Biochem / Physics / Chemistry</td><td>Research & teaching — moderate demand.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Category 5 -->
+    <div class="career-category">
+      <h3><i data-lucide="newspaper"></i> MEDIA / COMMUNICATION / JOURNALISM</h3>
+      <table class="career-table">
+        <thead><tr><th>Rank</th><th>Course</th><th>Market Insight</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>B.A. Journalism & Mass Communication</td><td>High employability in digital and broadcast media.</td></tr>
+          <tr><td>2</td><td>B.A. Film Production & Animation</td><td>Growing film and digital content sector in Kenya.</td></tr>
+          <tr><td>3</td><td>B.A. Digital Media & Communication</td><td>Essential for social media, PR, and marketing.</td></tr>
+          <tr><td>4</td><td>Diploma in Broadcast Journalism</td><td>Entry-level into TV, radio, and digital platforms.</td></tr>
+          <tr><td>5</td><td>B.A. Public Relations & Corporate Communication</td><td>Strong in corporate, government, and NGO settings.</td></tr>
+          <tr><td>6</td><td>Diploma in Film Editing / Videography</td><td>High freelance and production demand.</td></tr>
+          <tr><td>7</td><td>B.A. Advertising & Media Studies</td><td>Relevant to creative agencies and branding firms.</td></tr>
+          <tr><td>8</td><td>Certificate in Digital Content Creation</td><td>Perfect for influencers and YouTubers.</td></tr>
+          <tr><td>9</td><td>M.A. Communication Studies / Journalism</td><td>Strong for academic or senior editorial roles.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Category 6 -->
+    <div class="career-category">
+      <h3><i data-lucide="heart-pulse"></i> HEALTH / MEDICINE / LIFE SCIENCES</h3>
+      <table class="career-table">
+        <thead><tr><th>Rank</th><th>Course</th><th>Market Insight</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Bachelor of Medicine & Surgery (MBChB)</td><td>Top-tier employability across hospitals and clinics.</td></tr>
+          <tr><td>2</td><td>Bachelor of Nursing</td><td>Consistent demand globally and locally.</td></tr>
+          <tr><td>3</td><td>Bachelor of Pharmacy</td><td>Strong retail, hospital, and research roles.</td></tr>
+          <tr><td>4</td><td>B.Sc. Medical Laboratory Science</td><td>Growing diagnostic and testing needs.</td></tr>
+          <tr><td>5</td><td>B.Sc. Nutrition & Dietetics</td><td>Increasing awareness of health and wellness.</td></tr>
+          <tr><td>6</td><td>B.Sc. Physiotherapy / Occupational Therapy</td><td>High private and hospital sector demand.</td></tr>
+          <tr><td>7</td><td>Diploma in Community Health / Clinical Medicine</td><td>High rural employability.</td></tr>
+          <tr><td>8</td><td>B.Sc. Biomedical Science / Biotech</td><td>Growing in medical research institutions.</td></tr>
+          <tr><td>9</td><td>M.Sc. Public Health / Epidemiology</td><td>Critical for health policy and NGO roles.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Category 7 -->
+    <div class="career-category">
+      <h3><i data-lucide="graduation-cap"></i> EDUCATION / TEACHING / TRAINING</h3>
+      <table class="career-table">
+        <thead><tr><th>Rank</th><th>Course</th><th>Market Insight</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>B.Ed. Science / Arts / Special Needs</td><td>Strong employability in public and private schools.</td></tr>
+          <tr><td>2</td><td>B.Ed. Early Childhood Education</td><td>Growing demand in preschools and ECD programs.</td></tr>
+          <tr><td>3</td><td>B.Ed. Technical & Vocational Education</td><td>Strong in TVET institutions.</td></tr>
+          <tr><td>4</td><td>Diploma in Teacher Education</td><td>Entry-level for private schools and academies.</td></tr>
+          <tr><td>5</td><td>B.A. Education / English / Math</td><td>Consistent across all levels.</td></tr>
+          <tr><td>6</td><td>M.Ed. Curriculum Development</td><td>High value in school administration and policy.</td></tr>
+          <tr><td>7</td><td>Postgraduate Diploma in Education (PGDE)</td><td>Allows non-education degree holders to qualify as teachers.</td></tr>
+          <tr><td>8</td><td>M.A. Education Administration</td><td>Strong for leadership in institutions.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+
+  <button onclick="backToDashboard()" class="back-btn"><i data-lucide="arrow-left"></i> Return to Dashboard</button>
+</section>
+
+
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+    lucide.createIcons();
+
+    function showSection(id) {
+      document.querySelectorAll("section").forEach(s => s.classList.add("hidden"));
+      document.getElementById(id).classList.remove("hidden");
+    }
+
+    function backToDashboard() {
+      document.querySelectorAll("section").forEach(s => s.classList.add("hidden"));
+      document.querySelector(".cards").classList.remove("hidden");
+    }
+
+    function addUnit() {
+      const div = document.createElement("div");
+      div.innerHTML = `
+        <label>Unit: 
+          <input type="text" name="unitName[]" placeholder="Subject Name">
+          <select name="unitGrade[]">
+            <option value="">Select Grade</option>
+            <option value="A">A</option>
+            <option value="B">B</option>
+            <option value="C">C</option>
+            <option value="D">D</option>
+            <option value="F">F (Retake)</option>
+            <option value="I">I (Incomplete)</option>
+          </select>
+        </label>`;
+      document.getElementById("unitInputs").appendChild(div);
+    }
+
+    const progressCtx = document.getElementById("progressChart").getContext("2d");
+    const progressChart = new Chart(progressCtx, {
+      type: "bar",
+      data: { labels: [], datasets: [{ label: "Grades", data: [], backgroundColor: "rgba(59,130,246,0.7)" }] },
+      options: { responsive: true, scales: { y: { beginAtZero: true, max: 100 } } }
+    });
+
+    const feedbackCtx = document.getElementById("feedbackChart").getContext("2d");
+    const feedbackChart = new Chart(feedbackCtx, {
+      type: "bar",
+      data: { labels: [], datasets: [{ label: "Performance", data: [], backgroundColor: [] }] },
+      options: { responsive: true, scales: { y: { beginAtZero: true, max: 100 } } }
+    });
+
+    const gradeToValue = { "A": 90, "B": 75, "C": 60, "D": 45, "F": 25, "I": 10 };
+    const gradeToColor = { "A": "green", "B": "limegreen", "C": "yellow", "D": "orange", "F": "red", "I": "red" };
+
+    function updateProgressChart() {
+      const names = Array.from(document.getElementsByName("unitName[]")).map(i => i.value || "Unit");
+      const grades = Array.from(document.getElementsByName("unitGrade[]")).map(i => i.value || "I");
+
+      const numericGrades = grades.map(g => gradeToValue[g] || 0);
+
+      progressChart.data.labels = names;
+      progressChart.data.datasets[0].data = numericGrades;
+      progressChart.update();
+
+      updateFeedbackChart(names, grades);
+    }
+
+    function updateFeedbackChart(names, grades) {
+      const colors = grades.map(g => gradeToColor[g] || "gray");
+      const numericGrades = grades.map(g => gradeToValue[g] || 0);
+
+      feedbackChart.data.labels = names;
+      feedbackChart.data.datasets[0].data = numericGrades;
+      feedbackChart.data.datasets[0].backgroundColor = colors;
+      feedbackChart.update();
+
+      generateInsights(grades);
+    }
+
+    function generateInsights(grades) {
+      const total = grades.length;
+      if (total === 0) {
+        document.getElementById("semesterInsights").innerHTML = "<p>Please add subjects and generate chart to see insights.</p>";
+        return;
+      }
+
+      const count = { A: 0, B: 0, C: 0, D: 0, F: 0, I: 0 };
+      grades.forEach(g => { if (count[g] !== undefined) count[g]++; });
+
+      const strong = count.A + count.B;
+      const average = count.C;
+      const weak = count.D + count.F + count.I;
+
+      let insight = "";
+
+      if (strong / total >= 0.7) {
+        insight = "Outstanding performance! You're excelling in your studies. Keep maintaining your focus and challenge yourself further.";
+      } else if (strong / total >= 0.5 && weak / total <= 0.3) {
+        insight = "Good performance overall! You’re meeting most expectations — focus on improving a few subjects to reach excellence.";
+      } else if (average / total >= 0.4) {
+        insight = "Fair progress. You’re meeting the minimum standards, but more consistency and practice will help you rise to higher grades.";
+      } else if (weak / total >= 0.4) {
+        insight = "You need improvement. Several grades are below average — consider reviewing difficult topics and seeking academic support.";
+      } else {
+        insight = "Incomplete or mixed results — ensure all courses are completed and strive for balanced performance.";
+      }
+
+      document.getElementById("semesterInsights").innerHTML = `<h4>Semester Insights:</h4><p>${insight}</p>`;
+    }
+  </script>
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script> lucide.createIcons(); </script>
+
+</body>
+</html>

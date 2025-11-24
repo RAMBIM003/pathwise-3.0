@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Pathwise – AI Chatbot</title>
+    <link rel="stylesheet" href="dash.css" />
+    <link rel="stylesheet" href="chatbot.css" />
+</head>
+
+<body>
+    <button id="chat-toggle" class="chat-toggle" title="Open AI Coach">
+        <img src="img/AI 3.jpg" alt="Open AI Coach" class="ai-logo">
+    </button>
+
+    <div id="chat-widget" class="chat-widget">
+        <header class="cb-header">
+            <img src="img/AI 1.jpg" alt="AI Logo" class="ai-logo">
+            <div class="cb-header-text">
+                <h1>Pathwise AI Coach</h1>
+                <p>Your academic & career guidance assistant</p>
+            </div>
+            <button id="close-chat" class="close-btn" title="Close Chat">×</button>
+        </header>
+
+        <section class="cb-intent-chips">
+            <button data-intent="motivation">💪 Motivation</button>
+            <button data-intent="study-plan">🗓️ Study Plan</button>
+
+            <button data-intent="career">🧭 Career Advice</button>
+        </section>
+
+        <section id="chat" class="cb-chat">
+            <div class="cb-msg bot">
+                <div class="avatar">🤖</div>
+                <div class="cb-bubble">
+                    Hi there! I'm your Pathwise AI Coach. How can I help you today?
+                </div>
+            </div>
+        </section>
+
+        <form id="composer" class="cb-composer" autocomplete="off">
+            <input id="msg" type="text" placeholder="Type your message…" />
+            <button type="submit" aria-label="Send">➤</button>
+        </form>
+
+        <p class="cb-hint">
+            💡 Try asking: “Create a study plan for Maths”, “What careers fit high Biology & Music?”, or “Motivate me”.
+        </p>
+    </div>
+
+    <script src="chatbot.js"></script>
+
+    <script>
+        // Simple UI controls to toggle the chat widget
+        const toggle = document.getElementById("chat-toggle");
+        const widget = document.getElementById("chat-widget");
+        const closeBtn = document.getElementById("close-chat");
+
+        toggle.addEventListener("click", () => widget.classList.add("active"));
+        closeBtn.addEventListener("click", () => widget.classList.remove("active"));
+    </script>
+
+    <div class="corner-logo">
+        <img src="img/botl.png" alt="Pathwise Logo" />
+    </div>
+    <div class="top-right-logo">
+        <img src="img/botr.png" alt="Pathwise Logo" />
+    </div>
+
+</body>
+</html>
+
